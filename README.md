@@ -67,7 +67,17 @@ Clock: 100 MHz (10 ns period). Results from `openlane_run/runs/uart_run/reports/
 
 ![Signoff report: DRC, LVS and antenna clean](docs/03_signoff_drc_lvs_antenna.png)
 
-> Note: these results are from the run before the `rx` synchronizer was added. Re-run OpenLane to update them for the current RTL.
+## Layout
+
+Final GDSII from the OpenLane run, viewed with the Sky130 layer colours. The die is 119.46 × 130.18 µm, with the input/output pins on the edges and the standard cells in rows in the middle:
+
+![Chip layout](docs/04_layout_full.png)
+
+The same layout showing only the wiring: local interconnect (grey), metal 1 (blue, power rails and short links) and metal 2 (pink, longer vertical routes):
+
+![Wiring layers](docs/05_layout_wiring.png)
+
+> Note: the signoff results and layout pictures above are from the OpenLane run made before the `rx` synchronizer was added. The simulation results are from the current RTL. Re-run OpenLane to update the signoff and layout for the current RTL.
 
 ## Reproducing the flow
 
