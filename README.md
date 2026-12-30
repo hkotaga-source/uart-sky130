@@ -43,6 +43,12 @@ iverilog -o sim tb/tb_uart.v rtl/*.v
 vvp sim
 ```
 
+![Simulation: all tests passed](docs/01_sim_all_tests_passed.png)
+
+One byte (0x41) sent from TX and received back on RX at `baud_div` = 10. The bits go out LSB first (1, 0, 0, 0, 0, 0, 1, 0), and `data_out` shows 41 when `valid` pulses:
+
+![UART waveform](docs/02_uart_waveform.png)
+
 ## Signoff results
 
 Clock: 100 MHz (10 ns period). Results from `openlane_run/runs/uart_run/reports/`.
@@ -58,6 +64,8 @@ Clock: 100 MHz (10 ns period). Results from `openlane_run/runs/uart_run/reports/
 | Cells after synthesis | 454 |
 | Die area | 0.0155 mm² |
 | Core utilization | 40% |
+
+![Signoff report: DRC, LVS and antenna clean](docs/03_signoff_drc_lvs_antenna.png)
 
 > Note: these results are from the run before the `rx` synchronizer was added. Re-run OpenLane to update them for the current RTL.
 
@@ -79,6 +87,7 @@ uart-sky130/
 │   └── uart_rx.v         # Receiver (with input synchronizer)
 ├── tb/
 │   └── tb_uart.v         # Self-checking testbench
+├── docs/                 # Images used in this README
 ├── openlane_run/
 │   ├── config.json       # OpenLane configuration
 │   └── runs/uart_run/    # Signoff reports
